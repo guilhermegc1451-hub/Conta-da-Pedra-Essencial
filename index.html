@@ -118,18 +118,38 @@ footer{background:var(--chao);padding:26px 0;font-size:15px}footer a{color:inher
 <details><summary>Ela diz o preço da minha cidade?</summary><p>Não. Ela calcula com os seus custos. O valor que o mercado da sua região aceita, só você conhece.</p></details>
 <details><summary>Ela faz o orçamento para o cliente?</summary><p>Não. Ela serve para você achar o preço. Para montar e enviar o orçamento existe o <a href="https://www.veioapp.com.br">VEIO</a>, vendido à parte.</p></details>
 </div></div></section>
-<footer><div class="c">Dúvida antes de comprar? <a href="https://wa.me/5512997079233">Chame no WhatsApp (12) 99707-9233</a></div></footer>
+<style>
+#ck{position:fixed;inset:auto 0 0;background:#17201b;color:#fff;padding:10px 0;font-size:14px;line-height:1.3;z-index:9}#ck div{display:flex;gap:12px;align-items:center}#ck p{flex:1}#ck span{display:flex;gap:8px;flex:none}
+#ck button{min-height:44px;padding:0 12px;border:2px solid #fff;background:none;color:#fff;font:650 15px Archivo,Arial,sans-serif;border-radius:4px;cursor:pointer;touch-action:manipulation}#ck button:first-child{background:var(--giz);border-color:var(--giz);color:#17201b}
+footer details{margin-top:12px}footer summary{cursor:pointer;padding:8px 0}footer button{font:inherit;background:none;border:0;padding:8px 0;text-decoration:underline;cursor:pointer;color:inherit}
+</style>
+<footer><div class="c">Dúvida antes de comprar? <a href="https://wa.me/5512997079233">Chame no WhatsApp (12) 99707-9233</a><details><summary>Privacidade</summary><p>Se você aceitar, usamos o Pixel da Meta para medir visitas e toques no botão de compra. O pagamento e os seus dados de compra ficam com a Cakto, que também pode informar à Meta que houve uma venda.</p><button type="button" id="cm">Mudar minha escolha</button></details></div></footer>
+<div id="ck" hidden role="region" aria-label="Aviso de cookies"><div class="c"><p>Podemos medir os anúncios com o Pixel da Meta?</p><span><button type="button" id="cs">Aceitar</button><button type="button" id="cn">Recusar</button></span></div></div>
+
 <script>{
 // TROCAR AQUI: preços e links de pagamento da Cakto. O plano Completo e os bônus só aparecem quando o link dele estiver preenchido.
 const ESSENCIAL={preco:'R$ 27',link:'https://pay.cakto.com.br/38j7ang_1550749?sck=pagina-de-vendas'}, COMPLETO={preco:'R$ 57',link:'https://pay.cakto.com.br/a54y28w_1551048?sck=pagina-de-vendas'};
 const $=i=>document.getElementById(i), r=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}).replace(/\u00a0/g,' ');
 $('p1').textContent=ESSENCIAL.preco;$('p2').textContent=COMPLETO.preco;
 $('l1').href=ESSENCIAL.link;
-if(COMPLETO.link){$('l2').href=COMPLETO.link;$('tp').textContent='Escolha o seu';document.querySelectorAll('[hidden]').forEach(e=>e.hidden=false)}
+if(COMPLETO.link){$('l2').href=COMPLETO.link;$('tp').textContent='Escolha o seu';document.querySelectorAll('section[hidden],.o[hidden]').forEach(e=>e.hidden=false)}
 const f=()=>{const d=+$('desc').value,p=1775.52-d,i=p*.12,s=p-i-1207.36,m=s/p;
 $('o').textContent='R$ '+d;$('pf').textContent=r(p);$('im').textContent=r(i);
 $('rl').textContent=s<0?'Você paga para trabalhar':'Sobra para você';$('rv').textContent=r(s);
 $('res').style.setProperty('--e',s<0?'#f6d0ca':m<.1999?'#ffe08a':'#d9ebdd');
 $('rp').textContent=(m*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'% do preço final. Exemplo: bancada de 2,40 m com frontão.'};
 $('desc').addEventListener('input',f);f();
+
+// Pixel da Meta: só carrega se a pessoa aceitar.
+const PIXEL='3829202683913709',K='conta-da-pedra:cookies',le=()=>{try{return localStorage.getItem(K)}catch{return null}},gr=v=>{try{localStorage.setItem(K,v)}catch{}};
+function pixel(){if(window.fbq)return;const n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};window._fbq=n;n.push=n;n.loaded=true;n.version='2.0';n.queue=[];
+const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.append(s);fbq('init',PIXEL);fbq('track','PageView')}
+if(le()==='sim')pixel();else if(le()!=='nao')$('ck').hidden=false;
+$('cs').onclick=()=>{gr('sim');$('ck').hidden=true;pixel()};
+$('cn').onclick=()=>{const tinha=window.fbq;gr('nao');$('ck').hidden=true;if(tinha)location.reload()};
+$('cm').onclick=()=>{$('ck').hidden=false};
+// Leva a origem do anúncio até o checkout e registra o toque no botão de compra.
+const q=new URLSearchParams(location.search);
+for(const[a,nome,valor]of[['l1','Conta da Pedra Essencial',27],['l2','Conta da Pedra Completo',57]]){const e=$(a),u=new URL(e.href);for(const[k,v]of q)if(/^(utm_\w+|fbclid)$/.test(k))u.searchParams.set(k,v);e.href=u;
+e.addEventListener('click',()=>{if(window.fbq)fbq('track','AddToCart',{content_name:nome,content_type:'product',value:valor,currency:'BRL'})})}
 }</script></body></html>
