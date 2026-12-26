@@ -113,7 +113,7 @@ footer{background:var(--chao);padding:26px 0;font-size:15px}footer a{color:inher
 @media(min-width:820px){.q .g{grid-template-columns:1fr 1.7fr;gap:56px}}
 </style>
 <section class="q"><div class="c g"><h2>Antes de comprar</h2><div>
-<details><summary>Funciona no celular?</summary><p>Sim. As planilhas abrem pelo aplicativo gratuito Google Planilhas. No computador, as planilhas abrem no Excel. Em tela maior fica mais fácil preencher.</p></details>
+<details><summary>Funciona no celular?</summary><p>Sim. As planilhas abrem pelo aplicativo gratuito Google Planilhas, e as fichas do Completo são PDF. No computador, as planilhas abrem no Excel. Em tela maior fica mais fácil preencher.</p></details>
 <details><summary>Preciso saber mexer em Excel?</summary><p>Não. Você só escreve nas células amarelas. As fórmulas já estão prontas.</p></details>
 <details><summary>Ela diz o preço da minha cidade?</summary><p>Não. Ela calcula com os seus custos. O valor que o mercado da sua região aceita, só você conhece.</p></details>
 <details><summary>Ela faz o orçamento para o cliente?</summary><p>Não. Ela serve para você achar o preço. Para montar e enviar o orçamento existe o <a href="https://www.veioapp.com.br">VEIO</a>, vendido à parte.</p></details>
@@ -121,7 +121,7 @@ footer{background:var(--chao);padding:26px 0;font-size:15px}footer a{color:inher
 <footer><div class="c">Dúvida antes de comprar? <a href="https://wa.me/5512997079233">Chame no WhatsApp (12) 99707-9233</a></div></footer>
 <script>{
 // TROCAR AQUI: preços e links de pagamento da Cakto. O plano Completo e os bônus só aparecem quando o link dele estiver preenchido.
-const ESSENCIAL={preco:'R$ 27',link:'https://pay.cakto.com.br/38j7ang_1550749'}, COMPLETO={preco:'R$ 47',link:''};
+const ESSENCIAL={preco:'R$ 27',link:'https://pay.cakto.com.br/38j7ang_1550749?sck=pagina-de-vendas'}, COMPLETO={preco:'R$ 57',link:'https://pay.cakto.com.br/a54y28w_1551048?sck=pagina-de-vendas'};
 const $=i=>document.getElementById(i), r=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}).replace(/\u00a0/g,' ');
 $('p1').textContent=ESSENCIAL.preco;$('p2').textContent=COMPLETO.preco;
 $('l1').href=ESSENCIAL.link;
