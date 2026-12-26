@@ -119,12 +119,12 @@ footer{background:var(--chao);padding:26px 0;font-size:15px}footer a{color:inher
 <details><summary>Ela faz o orçamento para o cliente?</summary><p>Não. Ela serve para você achar o preço. Para montar e enviar o orçamento existe o <a href="https://www.veioapp.com.br">VEIO</a>, vendido à parte.</p></details>
 </div></div></section>
 <style>
-#ck{position:fixed;inset:auto 0 0;background:#17201b;color:#fff;padding:10px 0;font-size:14px;line-height:1.3;z-index:9}#ck div{display:flex;gap:12px;align-items:center}#ck p{flex:1}#ck span{display:flex;gap:8px;flex:none}
-#ck button{min-height:44px;padding:0 12px;border:2px solid #fff;background:none;color:#fff;font:650 15px Archivo,Arial,sans-serif;border-radius:4px;cursor:pointer;touch-action:manipulation}#ck button:first-child{background:var(--giz);border-color:var(--giz);color:#17201b}
+#ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:420px;background:#fff;color:var(--tinta);border-radius:6px;box-shadow:0 6px 28px #16241d59;padding:8px 8px 8px 16px;font-size:14px;line-height:1.3;z-index:9;display:flex;align-items:center;gap:6px}#ck p{flex:1}
+#ck button{min-height:44px;padding:0 12px;border:0;background:none;color:var(--tinta);font:600 14px Archivo,Arial,sans-serif;border-radius:4px;cursor:pointer;touch-action:manipulation}#ck #cs{background:var(--chao)}
 footer details{margin-top:12px}footer summary{cursor:pointer;padding:8px 0}footer button{font:inherit;background:none;border:0;padding:8px 0;text-decoration:underline;cursor:pointer;color:inherit}
 </style>
 <footer><div class="c">Dúvida antes de comprar? <a href="https://wa.me/5512997079233">Chame no WhatsApp (12) 99707-9233</a><details><summary>Privacidade</summary><p>Se você aceitar, usamos o Pixel da Meta para medir visitas e toques no botão de compra. O pagamento e os seus dados de compra ficam com a Cakto, que também pode informar à Meta que houve uma venda.</p><button type="button" id="cm">Mudar minha escolha</button></details></div></footer>
-<div id="ck" hidden role="region" aria-label="Aviso de cookies"><div class="c"><p>Podemos medir os anúncios com o Pixel da Meta?</p><span><button type="button" id="cs">Aceitar</button><button type="button" id="cn">Recusar</button></span></div></div>
+<div id="ck" hidden role="region" aria-label="Aviso de cookies"><p>Usamos cookies para medir nossos anúncios.</p><button type="button" id="cn">Recusar</button><button type="button" id="cs">Aceitar</button></div>
 
 <script>{
 // TROCAR AQUI: preços e links de pagamento da Cakto. O plano Completo e os bônus só aparecem quando o link dele estiver preenchido.
